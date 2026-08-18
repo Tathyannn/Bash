@@ -1,0 +1,70 @@
+# My First Bash Scripts
+
+A collection of beginner-friendly Bash scripts for learning Linux automation.
+
+## Scripts
+- `welcome.sh` - Displays current user, date, and directory.
+- `file_count.sh` - Counts total files in the current directory.
+- `check_file.sh` - Checks if a specific file exists.
+- `create_folders.sh` - Automatically creates 5 folders using a loop.
+- `ping_checker.sh` - Checks internet connection to a website.
+
+## How to run
+1. Make script executable: `chmod +x script_name.sh`
+2. Run script: `./script_name.sh`
+
+
+
+
+
+welcome
+#!/bin/bash
+# Simple Welcome Script
+
+echo "Hello, $USER!"
+echo "Today is: $(date)"
+echo "Current working directory: $(pwd)"
+
+
+file_count
+#!/bin/bash
+# Counts files in the current directory
+
+COUNT=$(ls -1 | wc -l)
+echo "There are $COUNT files in this directory."
+
+check_file
+#!/bin/bash
+# Check if a file exists
+
+echo -n "Enter file name: "
+read FILENAME
+
+if [ -f "$FILENAME" ]; then
+    echo "File '$FILENAME' exists!"
+else
+    echo "File '$FILENAME' does not exist."
+fi
+
+create_folders
+#!/bin/bash
+# Creates multiple folders automatically
+
+for i in {1..5}
+do
+   mkdir "folder_$i"
+   echo "Created folder_$i"
+done
+
+
+ping_checker
+#!/bin/bash
+# Simple Website Availability Checker
+
+TARGET="google.com"
+
+if ping -c 1 "$TARGET" > /dev/null 2>&1; then
+    echo "Network is UP: $TARGET is reachable!"
+else
+    echo "Network is DOWN: Cannot reach $TARGET"
+fi
